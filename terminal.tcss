@@ -1,0 +1,262 @@
+/* ══════════════════════════════════════════════════════════════
+   KAEDE Terminal — Hoja de estilos principal
+   ══════════════════════════════════════════════════════════════ */
+
+Screen {
+    background: $surface;
+    layout: grid;
+    grid-size: 2 3;
+    grid-columns: 1fr 2fr;
+    grid-rows: auto 1fr auto;
+    grid-gutter: 1;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+
+#header {
+    column-span: 2;
+    height: 3;
+    background: $boost;
+    color: $text;
+    text-align: center;
+    text-style: bold;
+    padding: 0 2;
+    border: heavy $accent;
+}
+
+#header-title {
+    width: 1fr;
+    text-align: center;
+    color: $accent;
+    text-style: bold;
+}
+
+#clock {
+    dock: right;
+    width: auto;
+    padding: 0 2;
+    color: $success;
+    text-style: bold;
+}
+
+/* ── Panel izquierdo — Info del sistema ───────────────────── */
+
+#sidebar {
+    row-span: 1;
+    min-width: 36;
+    max-width: 50;
+    border: heavy $primary;
+    background: $surface;
+    padding: 1 2;
+}
+
+#sidebar-title {
+    text-align: center;
+    text-style: bold;
+    color: $primary;
+    padding-bottom: 1;
+    width: 100%;
+}
+
+.info-row {
+    height: 1;
+    padding: 0 0;
+    margin: 0 0;
+}
+
+.info-label {
+    width: 14;
+    color: $text-muted;
+    text-style: bold;
+}
+
+.info-value {
+    width: 1fr;
+    color: $text;
+}
+
+/* ── Barras de progreso del sistema ────────────────────────── */
+
+#system-bars {
+    margin-top: 1;
+    height: auto;
+    padding: 0;
+}
+
+.bar-label {
+    height: 1;
+    color: $accent;
+    text-style: bold;
+    padding: 0;
+    margin: 0;
+}
+
+ProgressBar {
+    height: 1;
+    margin: 0 0 1 0;
+    padding: 0;
+}
+
+ProgressBar > .bar--bar {
+    color: $success;
+}
+
+ProgressBar > .bar--complete {
+    color: $success;
+}
+
+#cpu-bar > .bar--bar {
+    color: $primary;
+}
+
+#ram-bar > .bar--bar {
+    color: $warning;
+}
+
+#disk-bar > .bar--bar {
+    color: $accent;
+}
+
+/* ── Procesos ─────────────────────────────────────────────── */
+
+#processes-panel {
+    border: heavy $secondary;
+    background: $surface;
+    padding: 1 1;
+    margin-top: 1;
+    height: auto;
+    max-height: 16;
+}
+
+#processes-title {
+    text-align: center;
+    text-style: bold;
+    color: $secondary;
+    padding-bottom: 1;
+    width: 100%;
+}
+
+#processes-table {
+    height: auto;
+    max-height: 10;
+}
+
+/* ── Panel principal — Terminal ────────────────────────────── */
+
+#main-panel {
+    border: heavy $accent;
+    background: $surface;
+    padding: 0;
+}
+
+#terminal-output {
+    height: 1fr;
+    background: $surface;
+    padding: 1 2;
+    overflow-y: auto;
+    scrollbar-color: $accent;
+    scrollbar-color-hover: $accent-lighten-2;
+    scrollbar-color-active: $accent-lighten-3;
+}
+
+/* ── Barra de entrada ─────────────────────────────────────── */
+
+#input-bar {
+    column-span: 2;
+    height: 3;
+    background: $boost;
+    border: heavy $accent;
+    padding: 0 1;
+    layout: horizontal;
+}
+
+#prompt-label {
+    width: auto;
+    padding: 0 1;
+    color: $success;
+    text-style: bold;
+    height: 3;
+    content-align: center middle;
+}
+
+#command-input {
+    width: 1fr;
+    height: 3;
+    background: transparent;
+    border: none;
+    color: $text;
+}
+
+#command-input:focus {
+    border: none;
+}
+
+/* ── Footer / Status bar ──────────────────────────────────── */
+
+#status-bar {
+    column-span: 2;
+    height: 1;
+    background: $primary;
+    color: $text;
+    text-align: center;
+    padding: 0 2;
+    text-style: bold;
+    dock: bottom;
+}
+
+/* ── Welcome splash ──────────────────────────────────────── */
+
+.welcome-line {
+    text-align: center;
+    color: $accent;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.welcome-sub {
+    text-align: center;
+    color: $text-muted;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.help-line {
+    color: $text-muted;
+    padding: 0 0;
+    margin: 0 0;
+    height: 1;
+}
+
+.cmd-output {
+    color: $text;
+    padding: 0;
+    margin: 0;
+}
+
+.cmd-error {
+    color: $error;
+    padding: 0;
+    margin: 0;
+}
+
+.cmd-success {
+    color: $success;
+    padding: 0;
+    margin: 0;
+}
+
+.cmd-prompt-echo {
+    color: $accent;
+    text-style: bold;
+    padding: 0;
+    margin: 0;
+}
+
+.separator {
+    color: $primary-darken-2;
+    height: 1;
+    padding: 0;
+    margin: 0;
+}
